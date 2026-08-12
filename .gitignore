@@ -12,11 +12,25 @@ __pycache__/
 # VS Code
 .vscode/
 
-# ChromaDB
-chroma_db/
+# Generated retrieval indexes
+chroma_db*/
 
 # Logs
 logs/
+*.log
+
+# Generated Gradio runtime files
+gradio/.gradio/
+
+# Local source documents. The public repository includes only data/README.md.
+data/*
+!data/README.md
+
+# Local evaluation and scratch output
+tmp/
+evals/evaluation_results.json
+evals/**/evaluation*_results.json
+evals/**/failed_cases.jsonl
 
 # OS
 .DS_Store

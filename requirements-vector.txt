@@ -1,0 +1,5 @@
+# Optional dependencies for CPU-only vector retrieval. These are deliberately
+# separate from the web image so the lexical deployment does not download GPU
+# runtimes or exhaust a small EBS volume.
+-r requirements.txt
+sentence-transformers==5.6.0

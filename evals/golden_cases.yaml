@@ -1,0 +1,22 @@
+cases:
+  - id: temporary-residence-three-years
+    language: az
+    question: "3 illik müvəqqəti yaşama kimlərə verilir?"
+    expected_facts: ["up to three years", "highly skilled migrant", "at least 500,000 AZN"]
+    forbidden_claims: ["exactly three years", "more than 500,000"]
+    required_articles: [49]
+    human_review_required: true
+  - id: security-investment-false-positive
+    language: az
+    question: "500000 manat investisiya qoyan şəxs hansı icazəni ala bilər?"
+    expected_facts: ["must not be security rejected"]
+    forbidden_claims: ["security reasons"]
+    required_articles: [45]
+    human_review_required: true
+  - id: residence-concept-comparison
+    language: az
+    question: "muveqqeti yashama ve daimi yashamanin ferqi nedir"
+    expected_facts: ["temporary stay distinct from temporary residence permit"]
+    forbidden_claims: ["temporary stay used as temporary residence permit definition"]
+    required_articles: [3]
+    human_review_required: true

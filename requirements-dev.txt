@@ -1,0 +1,5 @@
+# Offline tests use unittest. Install these tools in CI/development for linting and extended tests.
+pytest>=8.3,<9
+ruff>=0.9,<1
+mypy>=1.14,<2
+bandit>=1.8,<2

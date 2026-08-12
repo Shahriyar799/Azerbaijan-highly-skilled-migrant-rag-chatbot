@@ -1,11 +1,3 @@
-from fastapi import FastAPI
+from app.api.main import app
 
-app = FastAPI()
-
-@app.get("/")
-async def home():
-    return {"message": "Welcome to MigrationAI!"}
-
-@app.get("/health")
-async def health():
-    return {"status": "healthy"}
+__all__ = ["app"]
