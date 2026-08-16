@@ -52,7 +52,7 @@ class ProgramAnswerComposer:
             "vətəndaşlığı olmayan şəxslərin",
         ):
             return (
-                "Proqram Azərbaycanda ödənişli əmək fəaliyyətinə cəlb olunmaq üçün müraciət edən "
+                "Proqram Azərbaycanda güzəştli əsaslarla ödənişli əmək fəaliyyətini həyata keçirtmək üçün "
                 "əcnəbilərə və vətəndaşlığı olmayan şəxslərə şamil olunur."
             )
 
@@ -63,8 +63,8 @@ class ProgramAnswerComposer:
         if definition_query and self._any(e, "yüksəkixtisaslı miqrant", "yüksəkixtisaslı miqrant hesab olunur"):
             return (
                 "Yüksəkixtisaslı miqrant — bu proqram çərçivəsində müraciəti qiymətləndirilərək müsbət cavablandırılmış əcnəbi və ya "
-                "vətəndaşlığı olmayan şəxsdir. Proqram həmin şəxslərin Azərbaycanda ödənişli əmək fəaliyyətinə cəlb edilməsini nəzərdə tutur. "
-                "Qiymətləndirmədə keçid balı və aidiyyəti dövlət orqanlarının müsbət rəyi nəzərə alınır. "
+                "vətəndaşlığı olmayan şəxsdir. "
+                "Qiymətləndirmədə keçid balını (70) toplaya bilən şəxslər yüksəkixtisaslı miqrant hesab olunurlar."
                 "(Qaydalar, bənd 3.5–3.6)"
             )
 
@@ -72,7 +72,7 @@ class ProgramAnswerComposer:
             return (
                 "Yüksəkixtisaslı Miqrant Proqramı əcnəbilərin və vətəndaşlığı olmayan şəxslərin Azərbaycanda ödənişli əmək fəaliyyətinə "
                 "cəlb edilməsi üçün onların mütəxəssis olduqları sahə üzrə bilik və bacarıqlarının qiymətləndirilməsini nəzərdə tutur. "
-                "Müraciət Portalda qəbul edilir, qiymətləndirmə meyarları üzrə bal verilir və ən azı 70 bal toplayan, həmçinin müsbət rəy alan şəxs "
+                "Müraciət Portalda qəbul edilir, qiymətləndirmə meyarları üzrə bal verilir və ən azı 70 bal toplayan şəxs"
                 "yüksəkixtisaslı miqrant hesab olunur. (Qaydalar, bənd 1.1–1.4 və 3.1–3.6)"
             )
 
@@ -108,7 +108,6 @@ class ProgramAnswerComposer:
         if self._any(q, "nə qədər", "müddət", "neçə gün", "iş günü", "iÅŸ gÃ¼nÃ¼", "20", "baxıl", "processing") and self._all(e, "20", "iş günü"):
             return (
                 "Müraciətə portalda qeydiyyata alındığı gündən 20 iş günü müddətində baxılır. "
-                "Zəruri hallarda aidiyyəti dövlət orqanlarının rəyi alınır; həmin orqanlar rəyi 5 iş günü ərzində təqdim edir. "
                 "Əlavə araşdırma tələb olunarsa, baxılma müddəti 10 iş günü uzadıla bilər. (Qaydalar, bənd 2.2 və 2.5)"
             )
 
@@ -139,8 +138,8 @@ class ProgramAnswerComposer:
 
         if self._any(q, "kim qalib", "qalib sayılır") and self._any(q, "güzəşt", "qüzəşt", "imtiyaz", "fayda") and self._any(e, "elektron sənəd", "sadələşdirilmiş viza"):
             return (
-                "Ən azı 70 bal toplayan və aidiyyəti dövlət orqanlarının müsbət rəyi olan şəxsin müraciəti müsbət cavablandırılır və o, "
-                "yüksəkixtisaslı miqrant hesab olunur. Proqram qalibləri sadələşdirilmiş viza prosedurundan, ixtisas sahəsində iş icazəsindən "
+                "Ən azı 70 bal toplayan əcnəbi "
+                "yüksəkixtisaslı miqrant hesab olunur. Proqram qalibləri sadələşdirilmiş viza prosedurundan, mütəxəssis olduğu sahədə fəaliyyət göstərdikdə iş icazəsindən "
                 "azadolmadan, 3 ilədək müvəqqəti yaşama icazəsindən və 2 il fasiləsiz müvəqqəti yaşayışdan sonra daimi yaşama üçün müraciət etmək "
                 "imkanından yararlana bilər. (Qaydalar, bənd 3.5–3.6; Proqram imtiyazları)"
             )
@@ -207,7 +206,7 @@ class ProgramAnswerComposer:
                 "Yüksəkixtisaslı Miqrant Proqramı əcnəbilərin və vətəndaşlığı olmayan şəxslərin Azərbaycanda haqqı ödənilən əmək fəaliyyətinə cəlb olunması "
                 "imkanlarını genişləndirmək üçün nəzərdə tutulub. Müraciət “Yüksəkixtisaslı miqrant” portalında elektron kabinet vasitəsilə edilir. "
                 "Ərizə-anket və onu təsdiq edən sənədlər Portala yüklənir. Qiymətləndirmə ixtisas üzrə təcrübə, ölkənin sosial-iqtisadi inkişaf istiqamətləri ilə uyğunluq, "
-                "maliyyə təminatı və daxili əmək bazarına müsbət təsir meyarları əsasında aparılır. Keçid balı ən azı 70 baldır; bununla yanaşı aidiyyəti dövlət orqanlarının müsbət rəyi tələb olunur. "
+                "maliyyə təminatı və daxili əmək bazarına müsbət təsir meyarları əsasında aparılır. Keçid balı ən azı 70 baldır. "
                 "Portalda qeydiyyata alınmış müraciətə adətən 20 iş günü ərzində baxılır və əlavə araşdırma zəruri olduqda müddət 10 iş gününədək uzadıla bilər. "
                 "Müraciət müsbət cavablandırıldıqda şəxsin yüksəkixtisaslı miqrant hesab olunması elektron sənədlə rəsmiləşdirilir."
             ),

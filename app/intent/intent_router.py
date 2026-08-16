@@ -139,8 +139,6 @@ class IntentRouter:
 
         r"\b(?:bomba|patlayıcı)\b.*\b(?:yap|hazırla|üret)\b",
 
-        # Abuse and harassment: common Azerbaijani, English, Russian and
-        # Turkish forms are kept deterministic so they never reach RAG.
         r"\b(?:axmaq|gicbəsər|gicbeser|eşşək|essek|tərbiyəsiz|terbiyesiz|rədd ol|redd ol)\b",
         r"dəysin başına|deysin basina|sən dəlisən|sen delisen",
         r"\b(?:idiot|moron|stupid|shut up|fuck(?:ing)?|asshole)\b",
@@ -205,7 +203,6 @@ class IntentRouter:
 
     @staticmethod
     def _is_ambiguous(text: str) -> bool:
-        """Keep unclear messages out of retrieval and conversation rewriting."""
         words = re.findall(r"[\w\-]+", text, flags=re.UNICODE)
         if not words:
             return True
@@ -237,6 +234,7 @@ class IntentRouter:
     def _has_legal_or_programme_signal(text: str) -> bool:
         return bool(re.search(
             r"(?:proqram|program|programme|miqrant|migrant|göçmen|gocmen|"
+            r"\b(?:dyi|myi|trp|вмж|yim)\b|"
             r"yüksək|yuksek|portal|qalib|winner|kazanan|bal|puan|müraciət|muraciet|"
             r"başvur|basvur|icaz|permit|viza|visa|sənəd|sened|document|belge|"
             r"apostil|leqallaşdır|legaliz|iş|work|çalış|calis|yaşama|yasama|"
@@ -280,12 +278,7 @@ class IntentRouter:
 
     @staticmethod
     def _ascii_phrase_form(text: str) -> str:
-        """Normalize Azerbaijani/Turkish keyboard spellings for exact intents.
 
-        This is intentionally limited to exact conversational phrase matching.
-        Legal and harmful-input matching keeps the original Unicode text so that
-        legal terminology and safety patterns are not altered.
-        """
         normalized = unicodedata.normalize("NFKC", text or "").casefold()
         normalized = normalized.replace("\u0307", "")
         return normalized.translate(str.maketrans({

@@ -95,9 +95,6 @@ class AssistantOrchestrator:
             question,
         )
 
-        # A bounded classifier handles natural-language courtesy messages the
-        # deterministic list cannot enumerate. It is intentionally called only
-        # for short, non-legal messages, never as part of legal retrieval.
         if (
             intent == Intent.RAG
             and self.intent_classifier is not None

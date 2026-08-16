@@ -7,9 +7,6 @@ import requests
 from dotenv import load_dotenv
 
 
-# ============================================================
-# Environment
-# ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -32,9 +29,6 @@ GRADIO_SERVER_PORT = int(os.getenv("GRADIO_SERVER_PORT", "7860"))
 GRADIO_SHARE = os.getenv("GRADIO_SHARE", "false").lower() == "true"
 
 
-# ============================================================
-# Chat request
-# ============================================================
 
 def send_message(
     message: str,
@@ -54,7 +48,6 @@ def send_message(
         )
         return "", updated_history, session_id
 
-    # Gradio 6 requires OpenAI-style message dictionaries.
     updated_history.append(
         {
             "role": "user",
@@ -142,9 +135,7 @@ def clear_conversation() -> tuple[str, list[dict[str, Any]], None]:
     return "", [], None
 
 
-# ============================================================
-# Styling
-# ============================================================
+
 
 CUSTOM_CSS = """
 #application-container {
@@ -190,9 +181,6 @@ CUSTOM_CSS = """
 """
 
 
-# ============================================================
-# Interface
-# ============================================================
 
 with gr.Blocks(
     title="Highly Skilled Migrant Programm Assistant",
@@ -286,11 +274,6 @@ its criteria, application procedure, documents, or benefits.
             ],
             queue=False,
         )
-
-
-# ============================================================
-# Start Gradio
-# ============================================================
 
 if __name__ == "__main__":
 

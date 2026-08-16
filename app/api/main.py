@@ -13,8 +13,7 @@ app = FastAPI(
 
 @app.on_event("startup")
 async def startup():
-    # Explicitly opt in to model/index readiness for serving. Importing the app
-    # remains safe for tooling and schema checks.
+
     initialize_retrievers()
 
 

@@ -17,6 +17,7 @@ from app.responses.legal_answer_composer import LegalAnswerComposer
 from app.responses.program_answer_composer import ProgramAnswerComposer
 
 from app.services.current_legal_values import CurrentLegalValues
+from app.services.migration_terminology import MigrationTerminology
 
 if TYPE_CHECKING:
     from app.retrievers.article_lexical_retriever import ArticleLexicalRetriever
@@ -59,6 +60,7 @@ class ChatService:
         self.answer_guard = answer_guard
         self.article_retriever = article_retriever
         self.current_legal_values = CurrentLegalValues()
+        self.migration_terminology = MigrationTerminology()
         self.legal_answer_composer = legal_answer_composer or LegalAnswerComposer()
         self.program_answer_composer = program_answer_composer or ProgramAnswerComposer()
         self.deterministic_answers_enabled = os.getenv(
@@ -88,6 +90,18 @@ class ChatService:
         language: str,
         session_id: str,
     ) -> ChatResult:
+
+        terminology_answer = self.migration_terminology.abbreviation_answer(
+            question,
+            language,
+        )
+        if terminology_answer:
+            self.memory.add_turn(
+                session_id=session_id,
+                user=question,
+                assistant=terminology_answer,
+            )
+            return ChatResult(terminology_answer, [])
 
         history = self.memory.get_user_text(session_id)
 

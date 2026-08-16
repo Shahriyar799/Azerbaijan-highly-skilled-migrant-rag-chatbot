@@ -53,7 +53,6 @@ class LegalQueryProcessor:
             r"(?=.*(?:proqram|program|programme|программ))(?=.*(?:haqqında|barədə|məlumat|ümumi|general|overview|tell me|information|информац|общие свед|hakkında|bilgi|genel))",
             "Yüksəkixtisaslı Miqrant Proqramı ümumi məlumat Portal elektron kabinet qiymətləndirmə 70 bal 20 iş günü elektron sənəd Qaydalar 1.1 2.1 2.2 3.5 3.7",
         ),
-        _Rule("evaluation_decision", r"(?=.*(?:65|70|bal|point|score|балл|puan))(?=.*(?:qalib|avtomatik|kifayət|winner|approved|enough|automatic|одобрен|достаточ|автомат|побед|kazanan|yeterli|onay))", "keçid balı 70 bal müraciətin avtomatik müsbət cavablandırılmaması aidiyyəti dövlət orqanlarının müsbət rəyi Qaydalar 3.5 3.6 4.1"),
         _Rule("activation_review", r"(?=.*(?:aktiv|qüvvəyə|activation|effective|вступ|актив|etkin|yürür))(?=.*(?:sənəd|document|документ|belge))(?=.*(?:neçə|how many|сколько|kaç|review|yoxla|провер|incele))(?=.*(?:gün|day|дн|gün))", "elektron sənədin qüvvəyə minməsi üçün yüklənmiş sənədlərə 3 iş günü ərzində baxılması Qaydalar 3.8"),
         _Rule("document_activation", r"(?=.*(?:sənəd|document|документ|belge))(?=.*(?:qüvvəyə|minm|aktiv|təsdiq|effective|activate|force|вступ|актив|yürür|etkin|onay))", "elektron sənəd əldə edildikdən sonra qüvvəyə minməsi Azərbaycana gəlməzdən əvvəl 1 il apostil leqallaşdırılmış sənədlərin Portala yüklənməsi 3 iş günü bildiriş Qaydalar 3.8"),
         _Rule("income_maintenance", r"(?:gəlir|income|доход|gelir).*(?:qüvv|valid|ləğv|cancel|аннул|iptal)|(?:sənəd|document|документ|belge).*(?:gəlir|income|доход|gelir)", "elektron sənədin qüvvədə qalması gəlir tələbi hər 180 gün orta aylıq gəlir minimum əməkhaqqının 10 misli son 60 gün 20 misli Qaydalar 4.2.3"),
@@ -194,10 +193,12 @@ class LegalQueryProcessor:
         translated = normalized
         for source, target in self._GENERIC_TRANSLATIONS.get(language, {}).items():
             translated = translated.replace(source, target)
-        return "general_programme", f"yüksəkixtisaslı miqrant proqramı {translated}".strip()
+        if self.is_program_related(translated):
+            return "general_programme", f"yüksəkixtisaslı miqrant proqramı {translated}".strip()
+        return "unknown", translated
 
     def _normalize_input(self, query: str, language: str) -> str:
-        value = self._compact(query)
+        value = self.normalizer.expand_abbreviations(self._compact(query))
         if language == "az":
             return self.normalizer.normalize(value)
         return value.strip(" .,_-")

@@ -11,7 +11,7 @@ class BGEReranker:
 
     def __init__(self):
 
-        print("Loading BGE Reranker...")
+        # print("Loading BGE Reranker...")
 
         model_name = "BAAI/bge-reranker-v2-m3"
         local_only = os.getenv("HF_LOCAL_FILES_ONLY", "true").lower() == "true"

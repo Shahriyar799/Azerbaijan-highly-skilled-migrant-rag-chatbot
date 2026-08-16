@@ -20,6 +20,7 @@ from app.retrievers.parent_retriever import ParentRetriever
 from app.responses.program_answer_composer import ProgramAnswerComposer
 from app.responses.response_library import ResponseLibrary
 from app.services.chat_service import ChatService
+from app.services.migration_terminology import MigrationTerminology
 from app.loaders.document_loader import DocumentLoader
 from app.prompts.prompt_builder import PromptBuilder
 from app.core.tls import create_verified_ssl_context
@@ -329,6 +330,38 @@ class RegressionTests(unittest.TestCase):
         self.assertEqual(normalized.count("yaşamaq üçün icazə"), 1)
         self.assertNotIn("icazə üçün icazə", normalized)
 
+    def test_migration_abbreviations_are_expanded_to_legal_terms(self):
+        normalizer = QueryNormalizer()
+        cases = {
+            "DYİ nədir?": "daimi yaşamaq üçün icazə",
+            "MYI nedir?": "müvəqqəti yaşamaq üçün icazə",
+            "TRP nədir?": "müvəqqəti yaşamaq üçün icazə",
+            "ВМЖ что это?": "müvəqqəti yaşamaq üçün icazə",
+            "YİM nədir?": "yüksəkixtisaslı miqrant",
+        }
+        for question, expected in cases.items():
+            self.assertIn(expected, normalizer.normalize(question))
+
+    def test_abbreviation_questions_bypass_rag_with_correct_definitions(self):
+        terminology = MigrationTerminology()
+        cases = (
+            ("DYİ nədir?", "az", "daimi yaşamaq üçün icazə"),
+            ("MYI nedir?", "az", "müvəqqəti yaşamaq üçün icazə"),
+            ("TRP what is it?", "en", "temporary residence permit"),
+            ("ВМЖ что это?", "ru", "временный вид на жительство"),
+            ("YIM nedir?", "az", "yüksəkixtisaslı miqrant"),
+        )
+        for question, language, expected in cases:
+            answer = terminology.abbreviation_answer(question, language)
+            self.assertIsNotNone(answer)
+            self.assertIn(expected, answer.casefold())
+
+    def test_unknown_question_is_not_rewritten_as_programme_question(self):
+        processor = LegalQueryProcessor(QueryNormalizer(), QueryExpander(None))
+        plan = asyncio.run(processor.build("xyzzy nedir?", "az"))
+        self.assertEqual(plan.legal_stage, "unknown")
+        self.assertNotIn("yüksəkixtisaslı miqrant proqramı", plan.legal_query_az)
+
     def test_language_suite(self):
         detector = LanguageDetector()
         self.assertEqual(detector.detect("Hello"), "en")
@@ -440,6 +473,9 @@ class RegressionTests(unittest.TestCase):
 
     def test_intent_router_keeps_legal_question_in_rag(self):
         self.assertEqual(asyncio.run(IntentRouter().classify("500000 manat investisiya qoyan şəxs hansı icazəni ala bilər?")), Intent.RAG)
+
+    def test_intent_router_keeps_migration_abbreviations_in_rag(self):
+        self.assertEqual(asyncio.run(IntentRouter().classify("DYİ")), Intent.RAG)
 
     def test_indexed_source_confirms_three_year_rule(self):
         text = "\n\n".join(page.page_content for page in DocumentLoader().load(self.MIGRATION_CODE))

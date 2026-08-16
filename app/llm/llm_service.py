@@ -15,9 +15,6 @@ from app.core.tls import create_verified_ssl_context
 logger = logging.getLogger(__name__)
 
 
-# ============================================================
-# Environment
-# ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -26,19 +23,12 @@ load_dotenv(
 )
 
 
-# ============================================================
-# LLM service
-# ============================================================
-
 class LLMService:
 
     def __init__(self) -> None:
 
         self.ssl_context = create_verified_ssl_context()
 
-        # ----------------------------------------------------
-        # Configuration
-        # ----------------------------------------------------
 
         self.google_api_key = (
             os.getenv("GOOGLE_API_KEY")
@@ -68,8 +58,7 @@ class LLMService:
             )
         )
 
-        # Responses API output budgets include hidden reasoning tokens.
-        # This grounded chat flow benefits from producing visible text quickly.
+
         configured_reasoning_effort = os.getenv(
             "OPENAI_REASONING_EFFORT",
             "",
@@ -119,18 +108,15 @@ class LLMService:
         self._gemini_blocked_until = 0.0
         self._gemini_block_reason: str | None = None
 
-        # ----------------------------------------------------
-        # Gemini client
-        # ----------------------------------------------------
+   
 
         self.gemini_client: genai.Client | None = None
 
         if self.google_api_key:
 
             try:
-                # One total Gemini attempt.
-                # This prevents the SDK from waiting through
-                # several retries when the daily quota is gone.
+
+
                 http_options = types.HttpOptions(
                     timeout=60000,
                     client_args={"verify": self.ssl_context},
@@ -165,9 +151,6 @@ class LLMService:
                 "GOOGLE_API_KEY or GEMINI_API_KEY is not configured."
             )
 
-        # ----------------------------------------------------
-        # OpenAI primary client
-        # ----------------------------------------------------
 
         self.openai_client: AsyncOpenAI | None = None
 
@@ -186,9 +169,6 @@ class LLMService:
                 "OpenAI primary provider is unavailable."
             )
 
-    # ========================================================
-    # Public generation method
-    # ========================================================
 
     async def generate(
         self,
@@ -204,9 +184,7 @@ class LLMService:
 
         provider_errors: list[str] = []
 
-        # ----------------------------------------------------
-        # Primary provider: OpenAI
-        # ----------------------------------------------------
+
 
         if self.openai_client is not None:
 
@@ -235,9 +213,7 @@ class LLMService:
                     safe_error,
                 )
 
-        # ----------------------------------------------------
-        # Fallback provider: Gemini
-        # ----------------------------------------------------
+
 
         if self._can_use_gemini():
 
@@ -284,9 +260,7 @@ class LLMService:
                 self._gemini_block_reason,
             )
 
-        # ----------------------------------------------------
-        # No provider succeeded
-        # ----------------------------------------------------
+
 
         if not provider_errors:
             provider_errors.append(
@@ -304,11 +278,7 @@ class LLMService:
         model: str,
         max_output_tokens: int = 32,
     ) -> str:
-        """Run a small, OpenAI-only task without changing the chat model.
 
-        This is used for bounded classification, where silently switching to a
-        different provider would make routing behaviour inconsistent.
-        """
         prompt = (prompt or "").strip()
         if not prompt:
             raise ValueError("LLM prompt cannot be empty.")
@@ -324,9 +294,6 @@ class LLMService:
         logger.info("LLM provider: OpenAI (%s) for bounded classification", model)
         return answer
 
-    # ========================================================
-    # Gemini
-    # ========================================================
 
     async def _generate_with_gemini(
         self,

@@ -1,4 +1,3 @@
-"""Load supported source documents while preserving provenance metadata."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -10,7 +9,6 @@ from app.loaders.docx_loader import DocxLoader
 
 
 class DocumentLoader:
-    """Dispatch DOCX/PDF loading without altering the extracted source text."""
 
     def load(self, path: str) -> list[Document]:
         source = Path(path)

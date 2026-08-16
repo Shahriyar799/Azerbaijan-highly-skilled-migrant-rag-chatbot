@@ -92,8 +92,7 @@ class LanguageDetector:
             az += 1
         if re.search(r"\b(?:başvuru|göçmen|oturma izni|çalışma izni|yüksek nitelikli|kaç|sonra ne)\b", value):
             tr += 3
-        # A short malformed ASCII legal question should not silently become
-        # English merely because it contains no diacritics.
+
         if any(token.startswith(("muveq", "yasha", "icaz", "imtina", "hans", "madd", "murac", "cavab", "vaxt", "redd", "biler")) for token in tokens):
             az += 5
         return az, en, tr

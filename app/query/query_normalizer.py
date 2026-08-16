@@ -7,6 +7,16 @@ import unicodedata
 
 class QueryNormalizer:
     WORD_PATTERN = re.compile(r"\b[\w'-]+\b", re.UNICODE)
+    # Common migration abbreviations are expanded before retrieval.  The
+    # canonical forms below intentionally match the Azerbaijani legal terms
+    # used by the indexed sources.
+    ABBREVIATIONS = {
+        "dyi": "daimi yaşamaq üçün icazə",
+        "myi": "müvəqqəti yaşamaq üçün icazə",
+        "trp": "müvəqqəti yaşamaq üçün icazə",
+        "вмж": "müvəqqəti yaşamaq üçün icazə",
+        "yim": "yüksəkixtisaslı miqrant",
+    }
     ASCII_TO_AZERBAIJANI = {
         "duz": "düz", "sehv": "səhv", "nedir": "nədir", "nece": "necə",
         "hansi": "hansı", "hans": "hansı", "ferqi": "fərqi", "muveqqeti": "müvəqqəti",
@@ -62,7 +72,7 @@ class QueryNormalizer:
     def normalize(self, query: str) -> str:
         if not isinstance(query, str):
             raise TypeError("Query must be a string.")
-        text = unicodedata.normalize("NFKC", query).strip().lower()
+        text = self.expand_abbreviations(query)
         # Users frequently omit the second ``ə`` in ``güzəřtlər`` or type
         # the word phonetically.  Canonicalize these variants before intent
         # matching so the benefits expansion and legal rules are reached.
@@ -102,3 +112,24 @@ class QueryNormalizer:
         text = re.sub(r"\b(müvəqqəti|daimi) yaşama(?:q)?\b(?!\s+üçün\s+icazə)(?=\s*(?:permit|fərqi|şərt|alma|almaq|üçün))", r"\1 yaşamaq üçün icazə", text)
         text = re.sub(r"\s+", " ", text)
         return text.strip(" .,_-")
+
+    @classmethod
+    def find_abbreviation(cls, query: str) -> str | None:
+        """Return the first supported abbreviation in a user query."""
+        text = unicodedata.normalize("NFKC", query or "").casefold()
+        # Azerbaijani capital İ case-folds to ``i`` plus a combining dot.
+        text = text.replace("\u0307", "")
+        for token in cls.WORD_PATTERN.findall(text):
+            if token in cls.ABBREVIATIONS:
+                return token
+        return None
+
+    @classmethod
+    def expand_abbreviations(cls, query: str) -> str:
+        """Replace supported migration abbreviations with legal terminology."""
+        text = unicodedata.normalize("NFKC", query or "").strip().casefold()
+        text = text.replace("\u0307", "")
+        return cls.WORD_PATTERN.sub(
+            lambda match: cls.ABBREVIATIONS.get(match.group(0), match.group(0)),
+            text,
+        )

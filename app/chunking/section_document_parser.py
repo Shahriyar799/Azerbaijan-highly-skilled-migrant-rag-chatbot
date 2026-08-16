@@ -1,4 +1,3 @@
-"""Structure-aware fallback parser for non-article PDFs and guidance documents."""
 from __future__ import annotations
 
 import hashlib

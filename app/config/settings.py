@@ -1,4 +1,3 @@
-"""Compatibility settings module; secrets are optional at import time."""
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -18,8 +17,6 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
-# Compatibility constants for existing adapters. New code should consume
-# ``settings`` so import does not fail when a provider is intentionally absent.
 GOOGLE_API_KEY = settings.google_api_key
 OPENAI_API_KEY = settings.openai_api_key
 API_KEY = settings.api_key

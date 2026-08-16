@@ -38,7 +38,7 @@ class ChildChromaService:
 
             self.db.add_documents(batch)
 
-        print("Child chunks indexed.")
+        # print("Child chunks indexed.")
 
     def similarity_search(
         self,
@@ -51,7 +51,7 @@ class ChildChromaService:
             k=k,
         )
 
-    def similarity_search_by_vector(self, embedding: list[float], k: int = 5) -> list[Document]:
+    def similarity_search_by_vector(self, embedding: list[float], k: int = 10) -> list[Document]:
         return self.db.similarity_search_by_vector(embedding=embedding, k=k)
 
     def get_all_documents(

@@ -1,4 +1,4 @@
-"""Article-aware parser for Azerbaijani legal documents."""
+
 from __future__ import annotations
 
 import hashlib

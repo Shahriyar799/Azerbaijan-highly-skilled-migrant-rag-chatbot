@@ -1,4 +1,4 @@
-"""Narrow, deterministic prompt-injection detection.
+""" prompt-injection detection.
 
 This module deliberately does not decide whether a migration question is in
 scope.  A question may legitimately mention amounts, investments, legislation,

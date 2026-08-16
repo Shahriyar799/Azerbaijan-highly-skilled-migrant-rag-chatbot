@@ -1,4 +1,3 @@
-"""Lazy application wiring with hybrid retrieval as the accuracy-first default."""
 from __future__ import annotations
 
 import os
@@ -122,7 +121,7 @@ def initialize_retrievers() -> None:
 
 
 def _legal_source_paths() -> list[str]:
-    """Resolve the programme PDFs and relevant Migration Code extract."""
+
     configured = os.getenv("LEGAL_SOURCE_PATHS", "").strip()
     if configured:
         candidates = [item.strip() for item in configured.split(os.pathsep) if item.strip()]
